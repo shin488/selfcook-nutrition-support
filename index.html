@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="自炊初心者向けに、食事の栄養目安と不足を補う一品を提案する試作アプリです。">
+  <title>じぶんごはんサポーター | 自炊初心者向け栄養サポート試作</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="badge">Phase 1 試作版</p>
+      <h1>じぶんごはんサポーター</h1>
+      <p class="lead">
+        写真なしで試せる版です。今日の食事から栄養の目安を見て、足りない分を補う簡単な一品を提案します。
+      </p>
+      <p class="note">
+        ダイエットで減らすためのアプリではありません。幅広く、豊かに食べるための目安として使ってください。表示は医療的な助言ではなく、試作のための簡易な目安です。
+      </p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card" aria-labelledby="input-heading">
+      <div class="section-head">
+        <h2 id="input-heading">1. 今日の食事を選ぶ</h2>
+        <button id="clearSelected" type="button" class="button secondary small">選び直す</button>
+      </div>
+
+      <h3 class="subheading">まずサンプルで試す</h3>
+      <div id="sampleGrid" class="sample-grid" aria-label="サンプル料理"></div>
+
+      <h3 class="subheading">材料から選ぶ</h3>
+      <p class="hint">食べた材料をタップしてください。量は後から「少なめ／普通／多め」に変えられます。</p>
+      <div id="ingredientGroups"></div>
+
+      <h3 class="subheading">選んだ材料と量</h3>
+      <div id="selectedPanel">
+        <p id="selectedEmpty" class="empty">まだ材料が選ばれていません。サンプルを選ぶか、材料をタップしてください。</p>
+        <ul id="selectedList" class="selected-list"></ul>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="time-heading">
+      <h2 id="time-heading">2. 追加の一品に使える時間</h2>
+      <div class="time-options" role="radiogroup" aria-label="使える時間">
+        <label class="time-option">
+          <input type="radio" name="timeLimit" value="0">
+          <span>すぐ<br><small>そのまま・買う</small></span>
+        </label>
+        <label class="time-option">
+          <input type="radio" name="timeLimit" value="5" checked>
+          <span>5分まで<br><small>簡単な一品まで</small></span>
+        </label>
+        <label class="time-option">
+          <input type="radio" name="timeLimit" value="15">
+          <span>15分以内<br><small>少し作る</small></span>
+        </label>
+      </div>
+      <button id="calculateButton" type="button" class="button primary calc-button">提案を見る</button>
+      <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="results" class="card results" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">3. 栄養の目安と提案</h2>
+      <div id="resultSummary" aria-live="polite"></div>
+
+      <h3 class="subheading">栄養素ごとの目安</h3>
+      <div id="nutrientBars" class="nutrient-bars"></div>
+
+      <div id="mainSuggestion"></div>
+
+      <div id="alternativesWrap">
+        <h3 class="subheading">他の候補</h3>
+        <div id="alternatives" class="alternatives"></div>
+      </div>
+
+      <p id="recordMessage" class="form-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card" aria-labelledby="history-heading">
+      <div class="section-head">
+        <h2 id="history-heading">履歴</h2>
+        <button id="clearHistory" type="button" class="button secondary small">履歴を消す</button>
+      </div>
+      <p class="hint">選んだ一品だけを、このブラウザの中に保存します。サーバーへは送信しません。</p>
+      <ul id="historyList" class="history-list"></ul>
+      <p id="historyEmpty" class="empty">まだ履歴はありません。提案を見て「今日の一品にする」とここに残ります。</p>
+    </section>
+
+    <section class="card future" aria-labelledby="future-heading">
+      <h2 id="future-heading">次のステップ</h2>
+      <p>
+        この試作版は写真AIなしで、提案の流れを検証します。次段階では、料理の写真から材料の目安を読み取り、同じ「材料＋量感」の形式で提案につなげる想定です。
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>じぶんごはんサポーター試作版 / データはブラウザ内でのみ扱います</p>
+    </div>
+  </footer>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/logic.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
