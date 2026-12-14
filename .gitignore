@@ -1,0 +1,23 @@
+# Secrets / local environment
+.env
+.env.*
+!.env.example
+*.local
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node / build output
+node_modules/
+dist/
+build/
+.wrangler/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
